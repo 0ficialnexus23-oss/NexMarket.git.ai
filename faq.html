@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Preguntas Frecuentes | NexMarket</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-surface: #121212;
+            --bg-card: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --text-muted: #808080;
+            --border-color: rgba(255, 255, 255, 0.05);
+            --primary: #00d9ff;
+            --secondary: #ff1493;
+            --accent: #ffd700;
+        }
+
+        html,
+        body {
+            height: 100%;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #050505 100%);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .header {
+            background: rgba(12, 12, 12, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 0;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 800;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-dark);
+            font-weight: 900;
+            font-size: 18px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 32px;
+        }
+
+        .search-box {
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 14px 20px 14px 44px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-primary);
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(0, 217, 255, 0.05);
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.2);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+            margin-bottom: 40px;
+        }
+
+        .category-btn {
+            padding: 10px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-secondary);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: rgba(0, 217, 255, 0.1);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .faq-section {
+            margin-bottom: 40px;
+        }
+
+        .faq-section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        .faq-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            margin-bottom: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .faq-item:hover {
+            border-color: rgba(0, 217, 255, 0.2);
+        }
+
+        .faq-question {
+            padding: 16px 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 14px;
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(0, 217, 255, 0.05);
+        }
+
+        .faq-answer {
+            display: none;
+            padding: 0 20px 16px 20px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        .faq-answer.show {
+            display: block;
+        }
+
+        .faq-icon {
+            color: var(--primary);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-icon.open {
+            transform: rotate(180deg);
+        }
+
+        .cta-box {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1) 0%, rgba(255, 20, 147, 0.05) 100%);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+            margin-top: 40px;
+        }
+
+        .cta-box h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .cta-box p {
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        .btn-contact {
+            display: inline-block;
+            padding: 10px 24px;
+            border-radius: 8px;
+            border: 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--bg-dark);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-contact:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 217, 255, 0.3);
+        }
+
+        .footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 20px;
+            margin-top: 60px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">NM</div>
+                <div>NexMarket</div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="about.html">Acerca de</a></li>
+                <li><a href="contact.html">Contacto</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>Preguntas Frecuentes</h1>
+            <p class="subtitle">Encuentra respuestas a las preguntas más comunes sobre NexMarket.</p>
+
+            <div class="search-box">
+                <i class="fas fa-search search-icon"></i>
+                <input type="text" id="searchInput" placeholder="Buscar preguntas..." onkeyup="filterFaqs()">
+            </div>
+
+            <div class="categories">
+                <button class="category-btn active" onclick="filterByCategory('all')">Todas</button>
+                <button class="category-btn" onclick="filterByCategory('comprador')">Comprador</button>
+                <button class="category-btn" onclick="filterByCategory('vendedor')">Vendedor</button>
+                <button class="category-btn" onclick="filterByCategory('seguridad')">Seguridad</button>
+                <button class="category-btn" onclick="filterByCategory('pago')">Pago</button>
+                <button class="category-btn" onclick="filterByCategory('tecnico')">Técnico</button>
+            </div>
+
+            <!-- SECTION: Comprador -->
+            <section class="faq-section">
+                <h2 class="faq-section-title">👤 Para Compradores</h2>
+
+                <div class="faq-item" data-category="comprador">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cómo crear una cuenta?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Hacer clic en el botón "Registrarse" en la página principal, completar el formulario con tu
+                        email y contraseña, luego verificar tu email. ¡Listo! Tu cuenta estará lista para usar.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="comprador">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cómo buscar productos?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Usa la barra de búsqueda en la parte superior o navega por categorías. Puedes filtrar por
+                        precio, ubicación y condición del producto. También puedes guardar productos en tu lista de
+                        favoritos.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="comprador">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cómo contacto al vendedor?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Desde la página del producto, haz clic en "Contactar". Se abrirá un chat privado donde puedes
+                        enviar un mensaje al vendedor para hacer preguntas o acordar detalles de la compra.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="comprador">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cómo completo una compra?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Después de acordar con el vendedor, selecciona el método de pago de tu preferencia. Puedes pagar
+                        por transferencia bancaria, PayPal, Stripe o en efectivo en persona. Una vez confirmado,
+                        coordina la entrega o recogida del producto.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="comprador">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Hay protección al comprador?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Sí, contamos con protección del comprador. Si el producto no corresponde a la descripción o
+                        llega defectuoso, puedes reportarlo dentro de 48 horas y nuestro equipo investigará para
+                        ofrecerte una solución.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Vendedor -->
+            <section class="faq-section">
+                <h2 class="faq-section-title">📦 Para Vendedores</h2>
+
+                <div class="faq-item" data-category="vendedor">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cómo publico un producto?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Haz clic en el botón "Publicar" en la página principal. Sube fotos del producto, describe sus
+                        características, establece el precio y selecciona la categoría. Revisa todo y publica. Tu
+                        anuncio estará visible en minutos.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="vendedor">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cómo sé si debo estar verificado?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        La verificación no es obligatoria, pero es recomendada para generar confianza. Para verificarte,
+                        proporciona información básica y un documento de identidad. Te daremos una insignia azul para
+                        destacar entre otros vendedores.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="vendedor">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cuál es la comisión?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Cobramos una comisión del 5% por cada venta exitosa. No hay cargos por publicar anuncios, sin
+                        límite de cantidad. Solo pagas cuando vendes.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="vendedor">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cómo recibo el dinero?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Las ganancias se acumulan en tu billetera de NexMarket. Puedes retirar el dinero a tu cuenta
+                        bancaria, PayPal o mediante cheque. Los retiros se procesan en 2-5 días hábiles.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="vendedor">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cómo edito o elimino un anuncio?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Desde tu dashboard, ve a "Mis anuncios". Puedes editar el precio, descripción, fotos o eliminar
+                        el anuncio completamente. Si hay ofertas pendientes, notificaremos a los compradores
+                        interesados.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Seguridad -->
+            <section class="faq-section">
+                <h2 class="faq-section-title">🔒 Seguridad</h2>
+
+                <div class="faq-item" data-category="seguridad">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Es seguro usar NexMarket?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Sí, contamos con múltiples capas de seguridad: verificación de usuarios, sistema de
+                        calificaciones, chat privado cifrado, y monitoreo constante. Tu privacidad y seguridad son
+                        nuestra prioridad.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="seguridad">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cómo protejo mis datos personales?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Nunca compartas datos personales sensibles en los chats. NexMarket no te pedirá contraseñas ni
+                        información bancaria. Usa contraseñas fuertes, activa la autenticación de dos factores en tu
+                        cuenta.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="seguridad">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Qué hago si detecto un fraude?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Reporta inmediatamente cualquier actividad sospechosa usando el botón "Reportar" en el perfil
+                        del usuario o anuncio. Nuestro equipo investigará y tomará acciones apropiadas.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="seguridad">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cómo sé si un vendedor es confiable?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Revisa el perfil del vendedor, lee las reseñas y calificaciones de otros compradores. Los
+                        vendedores verificados tienen una insignia azul. A mayor número de transacciones exitosas, mayor
+                        confiabilidad.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Pagos -->
+            <section class="faq-section">
+                <h2 class="faq-section-title">💳 Pagos y Facturación</h2>
+
+                <div class="faq-item" data-category="pago">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Qué métodos de pago aceptan?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Aceptamos transferencia bancaria, PayPal, Stripe (tarjeta de crédito/débito), y pago en efectivo
+                        en persona. Elige la opción más conveniente para ti.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="pago">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Debo pagar antes de recibir el producto?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Depende de lo que acuerdes con el vendedor. Puedes pagar en persona al recoger, o hacer la
+                        transferencia previamente si el vendedor es de confianza. Para pagos online, recibirás
+                        comprobante inmediatamente.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="pago">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Hay cargos ocultos?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        No. El precio que ves es el precio final. Para vendedores, la comisión del 5% aparece clara al
+                        momento de la venta. No hay otros cargos sorpresa.
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: Técnico -->
+            <section class="faq-section">
+                <h2 class="faq-section-title">⚙️ Soporte Técnico</h2>
+
+                <div class="faq-item" data-category="tecnico">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿La app funciona en iOS y Android?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Sí, contamos con aplicación nativa para iOS (App Store) y Android (Google Play). También puedes
+                        usar la versión web desde cualquier navegador.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="tecnico">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Qué hago si olvido mi contraseña?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        En la pantalla de login, haz clic en "¿Olvidaste tu contraseña?". Ingresa tu email, recibirás un
+                        enlace para resetearla. Sigue los pasos y crea una nueva contraseña.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="tecnico">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cómo reporto un problema técnico?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Contacta a nuestro equipo de soporte a través del formulario de contacto o envía un email a
+                        support@nexmarket.com detallando el problema, tu navegador y dispositivo.
+                    </div>
+                </div>
+
+                <div class="faq-item" data-category="tecnico">
+                    <div class="faq-question" onclick="toggleFaq(this)">
+                        <span>¿Cómo elimino mi cuenta?</span>
+                        <i class="fas fa-chevron-down faq-icon"></i>
+                    </div>
+                    <div class="faq-answer">
+                        Ve a Configuración > Privacidad > Eliminar cuenta. Se te pedirá confirmación y tu contraseña. Tu
+                        cuenta y datos serán eliminados dentro de 30 días, pero los datos de transacciones se
+                        conservarán por ley.
+                    </div>
+                </div>
+            </section>
+
+            <div class="cta-box">
+                <h3>¿No encuentras lo que buscas?</h3>
+                <p>Estamos aquí para ayudarte. Contacta a nuestro equipo de soporte.</p>
+                <a href="contact.html" class="btn-contact">Contactar Soporte</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 NexMarket. Todos los derechos reservados. | Hecho con ❤️ para la comunidad.</p>
+    </footer>
+
+    <script>
+        let currentCategory = 'all';
+
+        function toggleFaq(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('.faq-icon');
+
+            // Cerrar otros FAQs
+            document.querySelectorAll('.faq-answer').forEach(el => {
+                if (el !== answer && el.classList.contains('show')) {
+                    el.classList.remove('show');
+                    el.previousElementSibling.querySelector('.faq-icon').classList.remove('open');
+                }
+            });
+
+            answer.classList.toggle('show');
+            icon.classList.toggle('open');
+        }
+
+        function filterByCategory(category) {
+            currentCategory = category;
+
+            // Actualizar botones activos
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            // Filtrar FAQs
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const itemCategory = item.dataset.category;
+                if (category === 'all' || itemCategory === category) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            // Cerrar todos los FAQs
+            document.querySelectorAll('.faq-answer').forEach(answer => {
+                answer.classList.remove('show');
+                answer.previousElementSibling.querySelector('.faq-icon').classList.remove('open');
+            });
+        }
+
+        function filterFaqs() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+
+            document.querySelectorAll('.faq-item').forEach(item => {
+                const question = item.querySelector('.faq-question span').textContent.toLowerCase();
+                const answer = item.querySelector('.faq-answer').textContent.toLowerCase();
+                const itemCategory = item.dataset.category;
+
+                const matchesSearch = question.includes(searchTerm) || answer.includes(searchTerm);
+                const matchesCategory = currentCategory === 'all' || itemCategory === currentCategory;
+
+                if (matchesSearch && matchesCategory) {
+                    item.style.display = 'block';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+    </script>
+</body>
+
+</html>

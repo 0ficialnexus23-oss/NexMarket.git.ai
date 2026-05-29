@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexMarket - Inicio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-surface: #121212;
+            --bg-card: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --text-muted: #808080;
+            --border-color: rgba(255, 255, 255, 0.05);
+            --primary: #00d9ff;
+            --secondary: #ff1493;
+            --accent: #ffd700;
+        }
+
+        html,
+        body {
+            height: 100%;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #050505 100%);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .logo-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-dark);
+            font-weight: 900;
+            font-size: 50px;
+            margin: 0 auto 24px;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 56px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border-radius: 8px;
+            border: 0;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--bg-dark);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 217, 255, 0.3);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--primary);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            background: rgba(0, 217, 255, 0.05);
+        }
+
+        h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 32px;
+            text-align: center;
+        }
+
+        .pages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .page-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 32px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .page-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            background: rgba(0, 217, 255, 0.05);
+        }
+
+        .page-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+        }
+
+        .page-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .page-card p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .page-card a {
+            display: inline-block;
+            padding: 8px 16px;
+            background: rgba(0, 217, 255, 0.1);
+            color: var(--primary);
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .page-card a:hover {
+            background: rgba(0, 217, 255, 0.2);
+        }
+
+        .features {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 60px;
+        }
+
+        .features h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .features-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .feature-icon {
+            color: var(--primary);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .feature-text {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 20px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 36px;
+            }
+
+            .subtitle {
+                font-size: 16px;
+            }
+
+            .pages-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <section class="hero">
+            <div class="logo-large">NM</div>
+            <h1>Bienvenido a NexMarket</h1>
+            <p class="subtitle">
+                Plataforma moderna de compra y venta de artículos de segunda mano.<br>
+                Segura, rápida y confiable.
+            </p>
+            <div class="cta-buttons">
+                <a href="index.html" class="btn btn-primary">🛍️ Ir al Marketplace</a>
+                <a href="about.html" class="btn btn-secondary">📖 Saber más</a>
+            </div>
+        </section>
+
+        <section>
+            <h2>📑 Nuestras Páginas</h2>
+            <div class="pages-grid">
+                <div class="page-card">
+                    <div class="page-icon">🛒</div>
+                    <h3>Marketplace</h3>
+                    <p>Explora miles de productos, busca por categorías, y crea anuncios nuevos.</p>
+                    <a href="index.html">Ir al marketplace →</a>
+                </div>
+
+                <div class="page-card">
+                    <div class="page-icon">ℹ️</div>
+                    <h3>Acerca de</h3>
+                    <p>Conoce nuestra misión, valores, equipo e historia de NexMarket.</p>
+                    <a href="about.html">Leer más →</a>
+                </div>
+
+                <div class="page-card">
+                    <div class="page-icon">📞</div>
+                    <h3>Contacto</h3>
+                    <p>Envíanos un mensaje, llama o visita nuestras redes sociales.</p>
+                    <a href="contact.html">Contactarnos →</a>
+                </div>
+
+                <div class="page-card">
+                    <div class="page-icon">❓</div>
+                    <h3>FAQ</h3>
+                    <p>Encuentra respuestas a las preguntas más frecuentes de nuestros usuarios.</p>
+                    <a href="faq.html">Ver preguntas →</a>
+                </div>
+
+                <div class="page-card">
+                    <div class="page-icon">⚖️</div>
+                    <h3>Términos</h3>
+                    <p>Lee nuestros términos y condiciones de servicio.</p>
+                    <a href="terms.html">Leer términos →</a>
+                </div>
+
+                <div class="page-card">
+                    <div class="page-icon">📚</div>
+                    <h3>Documentación</h3>
+                    <p>Documentación técnica y guía de desarrollo.</p>
+                    <a href="WEB_README.md" download>Descargar →</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <h3>✨ Características Principales</h3>
+            <div class="features-list">
+                <div class="feature-item">
+                    <div class="feature-icon">🔍</div>
+                    <div class="feature-text">Búsqueda avanzada y filtros</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">⭐</div>
+                    <div class="feature-text">Sistema de calificaciones</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💬</div>
+                    <div class="feature-text">Chat privado con vendedores</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">❤️</div>
+                    <div class="feature-text">Guardar favoritos</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <div class="feature-text">Transacciones seguras</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📱</div>
+                    <div class="feature-text">Diseño responsive</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🌍</div>
+                    <div class="feature-text">Entregas locales</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🚀</div>
+                    <div class="feature-text">Rápido y eficiente</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features"
+            style="background: linear-gradient(135deg, rgba(0, 217, 255, 0.05) 0%, rgba(255, 20, 147, 0.02) 100%); border: 1px solid rgba(0, 217, 255, 0.1);">
+            <h3>🚀 Comienza Ahora</h3>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">
+                NexMarket es la plataforma perfecta para comprar y vender artículos de segunda mano.
+                Con miles de usuarios activos y transacciones exitosas, únete a nuestra comunidad hoy.
+            </p>
+            <a href="index.html" class="btn btn-primary">Explorar Productos</a>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <p>© 2026 NexMarket. Todos los derechos reservados. | Hecho con ❤️ para la comunidad.</p>
+    </footer>
+</body>
+
+</html>

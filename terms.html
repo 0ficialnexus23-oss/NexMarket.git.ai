@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Términos y Condiciones - NexMarket</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-surface: #121212;
+            --bg-card: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --text-muted: #808080;
+            --border-color: rgba(255, 255, 255, 0.05);
+            --primary: #00d9ff;
+            --secondary: #ff1493;
+            --accent: #ffd700;
+        }
+
+        html,
+        body {
+            height: 100%;
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #050505 100%);
+            color: var(--text-primary);
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .header {
+            background: rgba(12, 12, 12, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 0;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 800;
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--bg-dark);
+            font-weight: 900;
+            font-size: 18px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 48px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 32px;
+            margin-bottom: 16px;
+            color: var(--primary);
+        }
+
+        h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 20px;
+            margin-bottom: 12px;
+        }
+
+        p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        ul,
+        ol {
+            margin-left: 20px;
+            margin-bottom: 16px;
+        }
+
+        li {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 8px;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .toc {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 40px;
+        }
+
+        .toc h3 {
+            margin-top: 0;
+        }
+
+        .toc a {
+            display: block;
+            padding: 4px 0;
+        }
+
+        .footer {
+            border-top: 1px solid var(--border-color);
+            padding: 40px 20px;
+            margin-top: 60px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">NM</div>
+                <div>NexMarket</div>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="about.html">Acerca de</a></li>
+                <li><a href="contact.html">Contacto</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <div class="container">
+            <h1>Términos y Condiciones</h1>
+            <p class="subtitle">Última actualización: Enero 2026</p>
+
+            <div class="toc">
+                <h3>📋 Tabla de Contenidos</h3>
+                <a href="#intro">1. Introducción</a>
+                <a href="#uso">2. Uso del Servicio</a>
+                <a href="#cuentas">3. Cuentas y Registro</a>
+                <a href="#contenido">4. Contenido y Transacciones</a>
+                <a href="#respon">5. Responsabilidades</a>
+                <a href="#privacidad">6. Privacidad y Datos</a>
+                <a href="#limites">7. Limitación de Responsabilidad</a>
+                <a href="#terminacion">8. Terminación</a>
+            </div>
+
+            <section id="intro">
+                <h2>1. Introducción</h2>
+                <p>
+                    Bienvenido a NexMarket ("Servicio"). Estos Términos y Condiciones ("Términos") establecen el
+                    contrato legal entre tú
+                    ("Usuario", "Comprador", "Vendedor" o "tú") y NexMarket ("Nosotros", "Nosotras" o "Nuestro").
+                </p>
+                <p>
+                    Al acceder y usar NexMarket, aceptas estar vinculado por estos Términos. Si no estás de acuerdo con
+                    alguna parte,
+                    no debes usar este servicio.
+                </p>
+            </section>
+
+            <section id="uso">
+                <h2>2. Uso del Servicio</h2>
+                <h3>2.1 Elegibilidad</h3>
+                <p>
+                    Para usar NexMarket, debes tener al menos 18 años de edad o la edad legal en tu jurisdicción.
+                    No debes usar el Servicio si está prohibido por la ley aplicable.
+                </p>
+
+                <h3>2.2 Conducta del Usuario</h3>
+                <p>Aceptas que NO harás lo siguiente al usar NexMarket:</p>
+                <ul>
+                    <li>Publicar contenido ofensivo, difamatorio, obsceno o ilegal</li>
+                    <li>Engañar o defraudar a otros usuarios o a NexMarket</li>
+                    <li>Infringir derechos de propiedad intelectual de terceros</li>
+                    <li>Hackear o intentar acceso no autorizado a la plataforma</li>
+                    <li>Vender artículos prohibidos o falsificados</li>
+                    <li>Crear múltiples cuentas para eludir restricciones</li>
+                    <li>Participar en actividades ilícitas o ilegales</li>
+                </ul>
+
+                <h3>2.3 Cumplimiento Legal</h3>
+                <p>
+                    Eres responsable de cumplir con todas las leyes, regulaciones y ordenanzas locales, estatales y
+                    federales
+                    aplicables al usar NexMarket.
+                </p>
+            </section>
+
+            <section id="cuentas">
+                <h2>3. Cuentas y Registro</h2>
+                <h3>3.1 Información de Cuenta</h3>
+                <p>
+                    Cuando te registres, debes proporcionar información exacta, actual y completa.
+                    Eres responsable de mantener la confidencialidad de tu contraseña.
+                </p>
+
+                <h3>3.2 Seguridad de Cuenta</h3>
+                <p>
+                    Eres responsable de todas las actividades que ocurran en tu cuenta.
+                    Debes notificarnos inmediatamente si sospechas acceso no autorizado.
+                </p>
+
+                <h3>3.3 Datos Correctos</h3>
+                <p>
+                    Garantizas que toda la información que proporcionas es precisa.
+                    Podemos suspender o terminar tu cuenta si proporcionas información falsa.
+                </p>
+            </section>
+
+            <section id="contenido">
+                <h2>4. Contenido y Transacciones</h2>
+                <h3>4.1 Propiedad del Contenido</h3>
+                <p>
+                    Los usuarios conservan la propiedad del contenido que publican. Al publicar,
+                    concedes a NexMarket una licencia para usar, mostrar y distribuir ese contenido en el Servicio.
+                </p>
+
+                <h3>4.2 Descripción de Productos</h3>
+                <p>
+                    Los vendedores garantizan que sus descripciones son precisas y completas.
+                    NexMarket no verifica la precisión de estas descripciones.
+                </p>
+
+                <h3>4.3 Transacciones</h3>
+                <p>
+                    Las transacciones entre compradores y vendedores son acuerdos directos entre ellos.
+                    NexMarket proporciona la plataforma pero no es parte de la transacción.
+                </p>
+
+                <h3>4.4 Protección del Comprador</h3>
+                <p>
+                    NexMarket ofrece protección limitada del comprador. Los compradores deben reportar problemas dentro
+                    de 48 horas.
+                    NexMarket investigará y determinará la resolución apropiada.
+                </p>
+
+                <h3>4.5 Comisiones y Tarifas</h3>
+                <p>
+                    NexMarket cobra una comisión del 5% por transacciones exitosas.
+                    Consulta nuestra página de precios para más detalles.
+                </p>
+            </section>
+
+            <section id="respon">
+                <h2>5. Responsabilidades</h2>
+                <h3>5.1 Responsabilidades del Vendedor</h3>
+                <ul>
+                    <li>Describir productos de forma precisa</li>
+                    <li>Entregar productos en buen estado</li>
+                    <li>Respetar los tiempos de entrega acordados</li>
+                    <li>Responder a consultas de compradores razonablemente</li>
+                    <li>No publicar contenido prohibido o ilegal</li>
+                </ul>
+
+                <h3>5.2 Responsabilidades del Comprador</h3>
+                <ul>
+                    <li>Revisar cuidadosamente la descripción del producto</li>
+                    <li>Comunicarse claramente con el vendedor</li>
+                    <li>Reportar problemas dentro de 48 horas</li>
+                    <li>No falsificar reclamos o reportes</li>
+                    <li>Tratar a los vendedores con respeto</li>
+                </ul>
+
+                <h3>5.3 Responsabilidades de NexMarket</h3>
+                <ul>
+                    <li>Mantener la plataforma funcional</li>
+                    <li>Proteger datos personales de usuarios</li>
+                    <li>Mediar en disputas en buena fe</li>
+                    <li>Remover contenido prohibido cuando se le notifique</li>
+                    <li>Proporcionar soporte razonable</li>
+                </ul>
+            </section>
+
+            <section id="privacidad">
+                <h2>6. Privacidad y Datos</h2>
+                <p>
+                    Tu privacidad es importante. Consulta nuestra <a href="privacy.html">Política de Privacidad</a>
+                    para información sobre cómo recopilamos, usamos y protegemos tus datos.
+                </p>
+                <p>
+                    Consientes el procesamiento de datos personales según se describe en la Política de Privacidad
+                    y estos Términos.
+                </p>
+            </section>
+
+            <section id="limites">
+                <h2>7. Limitación de Responsabilidad</h2>
+                <h3>7.1 Exención de Garantías</h3>
+                <p>
+                    El Servicio se proporciona "TAL CUAL" sin garantías de ningún tipo, expresas o implícitas.
+                    NexMarket no garantiza que el Servicio será ininterrumpido, seguro o libre de errores.
+                </p>
+
+                <h3>7.2 Limitación de Daños</h3>
+                <p>
+                    En ningún caso NexMarket será responsable por daños indirectos, incidentales, especiales o
+                    consecuentes,
+                    incluyendo pérdida de datos o ganancias, incluso si se ha advertido de la posibilidad de daños.
+                </p>
+
+                <h3>7.3 Responsabilidad Limitada</h3>
+                <p>
+                    La responsabilidad total de NexMarket no excederá el monto que pagaste en el último año.
+                    Algunos lugares no permiten limitaciones de responsabilidad.
+                </p>
+            </section>
+
+            <section id="terminacion">
+                <h2>8. Terminación</h2>
+                <h3>8.1 Terminación por Usuario</h3>
+                <p>
+                    Puedes terminar tu cuenta en cualquier momento visitando configuración > eliminar cuenta.
+                    La terminación es efectiva inmediatamente.
+                </p>
+
+                <h3>8.2 Terminación por NexMarket</h3>
+                <p>
+                    NexMarket puede suspender o terminar tu cuenta si:
+                </p>
+                <ul>
+                    <li>Violas estos Términos</li>
+                    <li>Participas en actividades fraudulentas</li>
+                    <li>Eres responsable de daños a otros usuarios</li>
+                    <li>No cumples con requisitos legales</li>
+                </ul>
+
+                <h3>8.3 Efectos de Terminación</h3>
+                <p>
+                    Tras terminación, acceso a tu cuenta y contenido será revocado.
+                    Sin embargo, transacciones completadas permanecerán por registros legales.
+                </p>
+            </section>
+
+            <h2>9. Cambios en Términos</h2>
+            <p>
+                NexMarket se reserva el derecho de modificar estos Términos en cualquier momento.
+                El cambio será efectivo cuando publiquemos los Términos revisados.
+                Tu uso continuado del Servicio constituye aceptación de los Términos modificados.
+            </p>
+
+            <h2>10. Contacto</h2>
+            <p>
+                Si tienes preguntas sobre estos Términos, contáctanos en:
+                <a href="mailto:legal@nexmarket.com">legal@nexmarket.com</a>
+            </p>
+
+            <p style="margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border-color);">
+                © 2026 NexMarket. Todos los derechos reservados.
+            </p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 NexMarket. Todos los derechos reservados. | Hecho con ❤️ para la comunidad.</p>
+    </footer>
+</body>
+
+</html>
